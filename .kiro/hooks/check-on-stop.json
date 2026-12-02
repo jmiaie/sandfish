@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run the local check when the agent finishes a turn",
+      "description": "Shell-command hook, so it costs no credits (agent-prompt hooks do). If it fails, stderr is shown to the agent. Set enabled to false if a turn-end test run gets in the way.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/scripts/check.sh"
+      },
+      "timeout": 420
+    }
+  ]
+}
