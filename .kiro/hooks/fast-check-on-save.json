@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Lint the project after the agent saves a source file",
+      "description": "Shell-command hook (no credits). Runs only for files the agent saves.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.(py|toml|md)$",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/scripts/fast-check.sh"
+      },
+      "timeout": 60
+    }
+  ]
+}

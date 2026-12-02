@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block publish, tag, merge, force-push and CI re-runs",
+      "description": "PreToolUse on shell tools. Non-zero exit blocks the call and sends stderr to the agent (kiro.dev/docs/hooks/actions). Test it by asking Kiro to run 'git tag v0.0.0'; it must be refused.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/scripts/guard-shell.sh"
+      },
+      "timeout": 10
+    }
+  ]
+}
